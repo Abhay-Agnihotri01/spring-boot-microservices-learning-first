@@ -1,0 +1,39 @@
+spring:
+  mongodb:
+    uri: mongodb://localhost:27017/airecommendationfitness
+    #      database: activityfitness
+    # auto-index-creation: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: activity-processor-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.use.type.headers: false
+        # spring.json.default.type: com.fitness.aiservice.model.Activity
+        spring.json.value.default.type: com.fitness.aiservice.model.Activity
+        spring.json.trusted.packages: "*"
+kafka:
+  topic:
+    name: activity-events
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+  # instance:
+  #   hostname: localhost
+
+server:
+  port: 8083
+
+
+gemini:
+  api:
+    url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent
+    key: AIzaSyDRtW3-UKZemKbQ7RUgnHjHp6xZyDZj45s
+
+
+
